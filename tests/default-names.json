@@ -1,0 +1,23 @@
+{
+  "entry": "make-panels",
+  "design": "ico-design.json",
+  "params": {
+    "mesh": [
+      "ico"
+    ],
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "panels": 20,
+        "first": "001",
+        "last": "020",
+        "renamed": []
+      }
+    },
+    "model": {
+      "body_count": 21
+    }
+  }
+}

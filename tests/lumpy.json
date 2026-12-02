@@ -1,0 +1,23 @@
+{
+  "entry": "make-panels",
+  "design": "lumpy-design.json",
+  "params": {
+    "mesh": [
+      "lumpy"
+    ],
+    "prefix": "Ours",
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "panels": 286,
+        "mismatched_edges": 0,
+        "renamed": []
+      }
+    },
+    "model": {
+      "body_count": 287
+    }
+  }
+}

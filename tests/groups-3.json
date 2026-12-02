@@ -1,0 +1,43 @@
+{
+  "entry": "make-panels",
+  "design": "ico-design.json",
+  "params": {
+    "mesh": [
+      "ico"
+    ],
+    "groups": 3,
+    "group_prefixes": "A, B, C",
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "panels": 20,
+        "first": "A001",
+        "groups": [
+          {
+            "prefix": "A",
+            "panels": 7,
+            "first": "A001",
+            "last": "A007"
+          },
+          {
+            "prefix": "B",
+            "panels": 7,
+            "first": "B001",
+            "last": "B007"
+          },
+          {
+            "prefix": "C",
+            "panels": 6,
+            "first": "C001",
+            "last": "C006"
+          }
+        ]
+      }
+    },
+    "model": {
+      "body_count": 21
+    }
+  }
+}

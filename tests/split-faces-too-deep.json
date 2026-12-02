@@ -1,0 +1,18 @@
+{
+  "entry": "make-panels",
+  "design": "ico-design.json",
+  "params": {
+    "mesh": [
+      "ico"
+    ],
+    "thickness": 2,
+    "engrave_depth": 1,
+    "number_face": "outer",
+    "lines_face": "inner",
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "half the thickness"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "entry": "make-panels",
+  "design": "l-block-design.json",
+  "params": {
+    "mesh": [
+      "lblock"
+    ],
+    "prefix": "L",
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "panels": 8,
+        "renamed": []
+      }
+    },
+    "model": {
+      "body_count": 9
+    }
+  }
+}

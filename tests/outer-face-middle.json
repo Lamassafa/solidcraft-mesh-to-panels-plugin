@@ -1,0 +1,35 @@
+{
+  "entry": "make-panels",
+  "design": "ico-design.json",
+  "params": {
+    "mesh": [
+      {
+        "type": "body",
+        "name": "ico"
+      }
+    ],
+    "thickness": 4,
+    "side": "middle",
+    "number_face": "outer",
+    "lines_face": "outer",
+    "matching": false,
+    "prefix": "P-",
+    "start": 10,
+    "digits": 2,
+    "sizing": "fixed",
+    "text_height": 6,
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "panels": 20,
+        "first": "P-10",
+        "last": "P-29"
+      }
+    },
+    "model": {
+      "body_count": 21
+    }
+  }
+}

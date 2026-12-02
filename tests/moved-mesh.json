@@ -1,0 +1,22 @@
+{
+  "entry": "make-panels",
+  "design": "icomoved-design.json",
+  "params": {
+    "mesh": [
+      "icooff"
+    ],
+    "thickness": 3,
+    "side": "inside",
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "panels": 20
+      }
+    },
+    "model": {
+      "body_count": 21
+    }
+  }
+}

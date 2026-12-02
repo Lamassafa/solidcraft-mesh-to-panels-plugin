@@ -1,0 +1,22 @@
+{
+  "entry": "make-panels",
+  "design": "cube-design.json",
+  "params": {
+    "mesh": [
+      "cube"
+    ],
+    "prefix": "Ours",
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "panels": 6,
+        "renamed": []
+      }
+    },
+    "model": {
+      "body_count": 7
+    }
+  }
+}

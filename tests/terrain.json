@@ -1,0 +1,23 @@
+{
+  "entry": "make-panels",
+  "design": "terrain-design.json",
+  "params": {
+    "mesh": [
+      "terrain"
+    ],
+    "prefix": "Ours",
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "panels": 50,
+        "mismatched_edges": 0,
+        "renamed": []
+      }
+    },
+    "model": {
+      "body_count": 51
+    }
+  }
+}

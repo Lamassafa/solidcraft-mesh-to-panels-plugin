@@ -1,0 +1,15 @@
+{
+  "entry": "make-panels",
+  "design": "ico-clash-design.json",
+  "params": {
+    "mesh": [
+      "ico"
+    ],
+    "prefix": "Ours",
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "already has bodies named Ours005"
+  }
+}

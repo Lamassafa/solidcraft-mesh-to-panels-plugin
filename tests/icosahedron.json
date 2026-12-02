@@ -1,0 +1,29 @@
+{
+  "entry": "make-panels",
+  "design": "ico-design.json",
+  "params": {
+    "mesh": [
+      {
+        "type": "body",
+        "name": "ico"
+      }
+    ],
+    "thickness": 3,
+    "prefix": "T",
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "panels": 20,
+        "first": "T001",
+        "last": "T020",
+        "shared_edges": 30,
+        "mismatched_edges": 0
+      }
+    },
+    "model": {
+      "body_count": 21
+    }
+  }
+}

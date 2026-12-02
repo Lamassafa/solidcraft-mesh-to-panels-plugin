@@ -54,6 +54,8 @@ piece), one solid panel with:
 - **groups** (optional): the panels split into compact groups of neighbouring panels, each with
   its own prefix, body colour, Bodies folder and timeline folder, to assemble the shape in sections.
 
+  
+![Part numbers and assembly lines](docs/bear_engravings.png)
 ![Flat soles joined into one panel each, with their lines and number](docs/joined-soles.png)
 
 ## Use

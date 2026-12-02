@@ -9,7 +9,7 @@
   "summary": "Turns a mesh into flat, laser-cuttable panels of a chosen thickness that meet at edges, with part number and assembly lines, optionally split into groups.",
   "category": "tools",
   "tags": ["mesh", "panels", "laser", "low-poly", "papercraft", "assembly"],
-  "permissions": ["file"],
+  "permissions": ["commands:file"],
   "files": [
     { "asset": "mesh-to-panels.zip", "role": "package" },
     { "path": "docs/logo.png", "role": "image" }

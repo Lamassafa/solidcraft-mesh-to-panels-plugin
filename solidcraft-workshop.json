@@ -6,7 +6,7 @@
   "version": "1.0.0",
   "licence": "MIT",
   "min_app_version": "0.52.0",
-  "summary": "Turns a mesh into flat, laser-cuttable panels of a chosen thickness that meet at edges, with part number and assembly lines, optionally split into coloured groups.",
+  "summary": "Turns a mesh into flat, laser-cuttable panels of a chosen thickness that meet at edges, with part number and assembly lines, optionally split into groups.",
   "category": "tools",
   "tags": ["mesh", "panels", "laser", "low-poly", "papercraft", "assembly"],
   "permissions": ["file"],

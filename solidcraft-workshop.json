@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "mesh-to-panels",
+  "name": "Mesh to Panels",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "licence": "MIT",
+  "min_app_version": "0.52.0",
+  "summary": "Turns a triangulated mesh into flat, laser-cuttable panels of a chosen thickness that meet edge on edge, each engraved with its part number and assembly lines, optionally split into coloured groups.",
+  "category": "tools",
+  "tags": ["mesh", "panels", "laser", "low-poly", "papercraft", "assembly"],
+  "permissions": ["file"],
+  "files": [
+    { "asset": "mesh-to-panels.zip", "role": "package" },
+    { "path": "docs/logo.png", "role": "image" }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Mesh to panels</title>
+  <path d="M46.32 28.11L36.77 12.55L55.86 12.55Z" fill="#e2e8ef"/>
+  <path d="M46.32 28.11L36.77 12.55L55.86 12.55Z" fill="none" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17.68 28.11L8.14 12.55L27.23 12.55Z" fill="#e2e8ef"/>
+  <path d="M17.68 28.11L8.14 12.55L27.23 12.55Z" fill="none" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M41.55 32.77L22.45 32.77L22.45 28.64L41.55 28.64Z" fill="#328bd3"/>
+  <path d="M22.45 28.64L32.00 13.07L41.55 28.64Z" fill="#b9ddf8"/>
+  <path d="M22.45 28.64L32.00 13.07L41.55 28.64Z" fill="none" stroke="#34465b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M41.55 32.77L22.45 32.77L22.45 28.64L41.55 28.64Z" fill="none" stroke="#34465b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M32.00 51.45L22.45 35.89L41.55 35.89Z" fill="#e2e8ef"/>
+  <path d="M32.00 51.45L22.45 35.89L41.55 35.89Z" fill="none" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,21 @@
+[package]
+# The built module is target/wasm32-unknown-unknown/release/mesh_to_panels.wasm; scripts/build.sh
+# turns it into the component plugin.json names (mesh-to-panels.wasm).
+name = "mesh-to-panels"
+version = "1.0.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+# cdylib: the plugin; rlib: the native tests and examples use the planning code directly.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wit-bindgen = "0.63"
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

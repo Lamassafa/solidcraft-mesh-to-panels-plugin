@@ -5,7 +5,7 @@
 A [SolidCraft](https://github.com/tangency-labs/solidcraft) plugin that turns a triangulated mesh
 into flat panels of a chosen thickness, ready to laser cut and assemble: low-poly sculptures,
 geodesic domes, faceted enclosures… Each panel is cut back so neighbours meet edge on edge, and is
-engraved with its part number and small assembly lines that show which way round it goes.
+engraved (inside or outside) with its part number and small assembly lines that show which way round it goes.
 
 ![A 1.6 m bear split into 8 groups of panels](docs/bear-groups.png)
 
@@ -20,6 +20,22 @@ engraved with its part number and small assembly lines that show which way round
 SolidCraft offers new releases as updates on the plugin's card in **Preferences › Plugins**.
 Needs SolidCraft 0.52.0 or later.
 
+## Permissions
+
+Mesh to Panels asks for SolidCraft's **file** command group. It never opens, reads or
+writes a file on your computer.
+
+Each panel's outline and engraved lines are drawn with SolidCraft's `sketch.insert_dxf`
+command, which creates a sketch and draws every outline in it in one step. The plugin
+hands the drawing to that command as text, generated in memory. SolidCraft puts
+`sketch.insert_dxf` in its file group because the same command can also import a DXF
+file from disk, and permissions are granted per command group, so the plugin has to
+declare it.
+
+Drawing each sketch in one command instead of line by line halves the number of
+commands per panel (7 instead of 14). SolidCraft re-evaluates the design after every
+command, so this roughly halves the run time on large meshes. The code that builds the
+drawing is in `src/cmds.rs` (`dxf` and `sketch_with`).
 ## What it makes
 
 For every triangle of the mesh, or every flat group of neighbouring triangles (joined into one

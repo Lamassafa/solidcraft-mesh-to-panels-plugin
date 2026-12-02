@@ -1,0 +1,365 @@
+{
+  "id": "mesh-to-panels",
+  "name": "Mesh to Panels",
+  "version": "1.0.0",
+  "description": "Turns a triangulated mesh into flat panels to laser cut: cut back to meet edge on edge, engraved with part numbers and assembly lines, optionally in coloured groups.",
+  "min_host_version": "0.52.0",
+  "updates": {
+    "github": "Lamassafa/solidcraft-mesh-to-panels-plugin"
+  },
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "mesh-to-panels.wasm",
+    "permissions": {
+      "command_groups": [
+        "file"
+      ]
+    },
+    "commands": [
+      "inspect.measure",
+      "model.mesh",
+      "sketch.create",
+      "sketch.insert_dxf",
+      "sketch.text",
+      "sketch.finish",
+      "solid.extrude",
+      "appearance.assign",
+      "browser.group",
+      "timeline.group",
+      "component.list"
+    ],
+    "entries": [
+      {
+        "name": "make-panels",
+        "effect": "edit",
+        "job": true,
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model"
+          }
+        ],
+        "input_schema": {
+          "title": "Mesh to Panels",
+          "x-solidcraft-icon": "assets/mesh-to-panels.svg",
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "required": [
+            "mesh"
+          ],
+          "properties": {
+            "mesh": {
+              "type": "array",
+              "title": "Mesh body",
+              "description": "The triangulated mesh (or any body) to split into panels",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              },
+              "x-solidcraft-section": "Panels"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Thickness",
+              "default": 5,
+              "exclusiveMinimum": 0,
+              "unit": "mm"
+            },
+            "side": {
+              "type": "string",
+              "title": "Mesh surface is",
+              "default": "inside",
+              "oneOf": [
+                {
+                  "const": "inside",
+                  "title": "Inside (grow out)"
+                },
+                {
+                  "const": "outside",
+                  "title": "Outside (grow in)"
+                },
+                {
+                  "const": "middle",
+                  "title": "Middle (both ways)"
+                }
+              ],
+              "description": "Which face of the panels the mesh surface is: inside (panels grow outward from it), outside (inward), or the middle (half each way)"
+            },
+            "gap": {
+              "type": "number",
+              "title": "Gap between panels",
+              "default": 0.5,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "At the closest point of each joint; panels are cut back so they meet edge on edge"
+            },
+            "corners": {
+              "type": "string",
+              "title": "Corner clashes",
+              "default": "clip",
+              "description": "Where panels meeting only at a corner would collide: clip a small piece off the corner (every edge keeps the gap), or pull back a whole edge (panels stay triangles, that joint opens wider)",
+              "oneOf": [
+                {
+                  "const": "clip",
+                  "title": "Clip corner"
+                },
+                {
+                  "const": "pull_back",
+                  "title": "Pull back edge"
+                }
+              ]
+            },
+            "merge": {
+              "type": "boolean",
+              "title": "Join flat neighbours",
+              "default": true,
+              "description": "Neighbouring triangles on one plane (within 0.5° and 0.05 mm) become one panel, cut as one piece"
+            },
+            "groups": {
+              "type": "integer",
+              "title": "Group parts in",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 200,
+              "description": "How many groups of neighbouring panels to make, each with its own prefix and colour (1: no groups)",
+              "x-solidcraft-section": "Part numbers"
+            },
+            "group_prefixes": {
+              "type": "string",
+              "title": "Group prefixes",
+              "default": "",
+              "maxLength": 2000,
+              "description": "One per group, separated by commas; any left blank are A, B, C, …",
+              "x-solidcraft-visible-when": {
+                "not": {
+                  "field": "groups",
+                  "eq": 1
+                }
+              },
+              "x-solidcraft-defaults": [
+                {"when": {"field": "groups", "eq": 2}, "value": "A, B"},
+                {"when": {"field": "groups", "eq": 3}, "value": "A, B, C"},
+                {"when": {"field": "groups", "eq": 4}, "value": "A, B, C, D"},
+                {"when": {"field": "groups", "eq": 5}, "value": "A, B, C, D, E"},
+                {"when": {"field": "groups", "eq": 6}, "value": "A, B, C, D, E, F"},
+                {"when": {"field": "groups", "eq": 7}, "value": "A, B, C, D, E, F, G"},
+                {"when": {"field": "groups", "eq": 8}, "value": "A, B, C, D, E, F, G, H"},
+                {"when": {"field": "groups", "eq": 9}, "value": "A, B, C, D, E, F, G, H, I"},
+                {"when": {"field": "groups", "eq": 10}, "value": "A, B, C, D, E, F, G, H, I, J"},
+                {"when": {"field": "groups", "eq": 11}, "value": "A, B, C, D, E, F, G, H, I, J, K"},
+                {"when": {"field": "groups", "eq": 12}, "value": "A, B, C, D, E, F, G, H, I, J, K, L"},
+                {"when": {"field": "groups", "eq": 13}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M"},
+                {"when": {"field": "groups", "eq": 14}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N"},
+                {"when": {"field": "groups", "eq": 15}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O"},
+                {"when": {"field": "groups", "eq": 16}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P"},
+                {"when": {"field": "groups", "eq": 17}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q"},
+                {"when": {"field": "groups", "eq": 18}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R"},
+                {"when": {"field": "groups", "eq": 19}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S"},
+                {"when": {"field": "groups", "eq": 20}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T"},
+                {"when": {"field": "groups", "eq": 21}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U"},
+                {"when": {"field": "groups", "eq": 22}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V"},
+                {"when": {"field": "groups", "eq": 23}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W"},
+                {"when": {"field": "groups", "eq": 24}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X"},
+                {"when": {"field": "groups", "eq": 25}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y"},
+                {"when": {"field": "groups", "eq": 26}, "value": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z"}
+              ]
+            },
+            "prefix": {
+              "type": "string",
+              "title": "Part number prefix",
+              "default": "",
+              "maxLength": 12,
+              "description": "Optional: put before the number (e.g. O → O001)"
+            },
+            "start": {
+              "type": "integer",
+              "title": "First number",
+              "default": 1,
+              "minimum": 0
+            },
+            "digits": {
+              "type": "integer",
+              "title": "Digits",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 6
+            },
+            "font": {
+              "type": "string",
+              "title": "Font",
+              "default": "Arial",
+              "x-solidcraft-font": true
+            },
+            "sizing": {
+              "type": "string",
+              "title": "Engraving size",
+              "default": "per_panel",
+              "x-solidcraft-section": "Engraving size",
+              "oneOf": [
+                {
+                  "const": "per_panel",
+                  "title": "Scale with each panel"
+                },
+                {
+                  "const": "fixed",
+                  "title": "Same on every panel"
+                }
+              ]
+            },
+            "number_size": {
+              "type": "number",
+              "title": "Number height",
+              "default": 20,
+              "exclusiveMinimum": 0,
+              "maximum": 80,
+              "unit": "%",
+              "description": "Of the panel's inscribed circle; smaller where the number would not fit",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "per_panel"
+              }
+            },
+            "line_size": {
+              "type": "number",
+              "title": "Line length",
+              "default": 12,
+              "exclusiveMinimum": 0,
+              "maximum": 40,
+              "unit": "%",
+              "description": "Of the panel's height (3 × its inscribed radius); width and gap follow",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "per_panel"
+              }
+            },
+            "min_text_height": {
+              "type": "number",
+              "title": "Smallest number height",
+              "default": 5,
+              "exclusiveMinimum": 0,
+              "unit": "mm",
+              "description": "On small panels; still made smaller where it would not fit",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "per_panel"
+              }
+            },
+            "max_text_height": {
+              "type": "number",
+              "title": "Largest number height",
+              "default": 15,
+              "exclusiveMinimum": 0,
+              "unit": "mm",
+              "description": "On big panels",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "per_panel"
+              }
+            },
+            "text_height": {
+              "type": "number",
+              "title": "Max text height",
+              "default": 6,
+              "exclusiveMinimum": 0,
+              "unit": "mm",
+              "description": "Shrunk automatically to fit small triangles",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "fixed"
+              }
+            },
+            "mark_length": {
+              "type": "number",
+              "title": "Line length",
+              "default": 5,
+              "exclusiveMinimum": 0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "fixed"
+              }
+            },
+            "mark_spacing": {
+              "type": "number",
+              "title": "Gap between lines",
+              "default": 1.5,
+              "exclusiveMinimum": 0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "fixed"
+              }
+            },
+            "matching": {
+              "type": "boolean",
+              "title": "Same count on both sides of a shared edge",
+              "default": true,
+              "description": "Number the edges so neighbouring triangles carry the same count of lines on the edge they share",
+              "x-solidcraft-section": "Assembly lines"
+            },
+            "mark_width": {
+              "type": "number",
+              "title": "Line width",
+              "default": 0.6,
+              "exclusiveMinimum": 0,
+              "unit": "mm",
+              "description": "About one laser line; the same on every panel"
+            },
+            "engrave_depth": {
+              "type": "number",
+              "title": "Engraving depth",
+              "default": 0.5,
+              "exclusiveMinimum": 0,
+              "unit": "mm",
+              "x-solidcraft-section": "Engraving"
+            },
+            "number_face": {
+              "type": "string",
+              "title": "Part number on",
+              "default": "outer",
+              "oneOf": [
+                {
+                  "const": "outer",
+                  "title": "Outer face"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner face"
+                }
+              ],
+              "description": "Outer: visible on the finished shape; inner: hidden once assembled"
+            },
+            "lines_face": {
+              "type": "string",
+              "title": "Assembly lines on",
+              "default": "outer",
+              "oneOf": [
+                {
+                  "const": "outer",
+                  "title": "Outer face"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner face"
+                }
+              ],
+              "description": "Outer: visible on the finished shape; inner: hidden once assembled"
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 50000000000,
+      "memory_mib": 128,
+      "deadline_ms": 30000
+    }
+  }
+}
